@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daftar Nilai SMPN 2 Purwosari</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 :root{--blue:#1769aa;--blue2:#eaf4ff;--ink:#183247;--muted:#6b7f90;--line:#dce7f0;--bg:#f4f8fc;--white:#fff;--green:#16834a;--red:#b42318}
 *{box-sizing:border-box}
@@ -30,7 +29,6 @@ body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
 .btn{border:0;border-radius:10px;background:#1769aa;color:white;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13px}
 .btn.secondary{background:#eaf4ff;color:#145b96;border:1px solid #cfe3f5}
-.btn.danger{background:#fff0ef;color:#a3261d;border:1px solid #f5c2be}
 .btn:disabled{opacity:.55;cursor:wait}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:650px}
@@ -49,11 +47,12 @@ td.num{text-align:center;color:#8192a0}
 .importpanel textarea{width:100%;min-height:190px;border:1px solid #cbd9e5;border-radius:10px;padding:12px;font:13px monospace;resize:vertical}
 .importactions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
 .preview{background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px;font-size:13px;white-space:pre-wrap}
-.login{max-width:480px;margin:48px auto;padding:0 16px}
+.login{max-width:500px;margin:48px auto;padding:0 16px}
 .login .panel{text-align:left;padding:30px}
 .loginHeader{text-align:center;margin-bottom:20px}
 .loginIcon{width:62px;height:62px;background:var(--blue2);color:#1769aa;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;font-size:28px}
-.notice{background:#fff8e7;border:1px solid #f4dfa5;border-radius:11px;padding:12px;color:#765516;font-size:12.5px;text-align:left;margin-top:16px;line-height:1.5}
+.notice{background:#eaf4ff;border:1px solid #cfe3f5;border-radius:11px;padding:12px;color:#145b96;font-size:12.5px;text-align:left;margin-top:16px;line-height:1.5}
+.notice.warn{background:#fff8e7;border-color:#f4dfa5;color:#765516}
 .hidden{display:none!important}
 .stats{display:flex;gap:10px;flex-wrap:wrap}
 .stat{background:#f7fafd;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:12px;color:#61798b}
@@ -86,23 +85,40 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
     <div class="loginHeader">
       <div class="loginIcon">🔐</div>
       <h2 style="margin:0 0 6px">Masuk Aplikasi Daftar Nilai</h2>
-      <p class="muted" style="margin:0">Pilih akun Guru atau masukkan email belajar.id Anda</p>
+      <p class="muted" style="margin:0">Terhubung langsung ke Google Spreadsheet SMPN 2 Purwosari</p>
     </div>
+
+    <div id="apiWarning" class="notice warn hidden" style="margin-bottom:16px;margin-top:0">
+      <b>⚠️ URL Server Belum Diatur:</b><br>
+      Tempelkan URL Web App Google Apps Script pada variabel <code>APPS_SCRIPT_URL</code> di kode <code>index.html</code>, atau masukkan di bawah ini:
+      <input type="url" id="manualApiUrl" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:8px;font-size:12px">
+    </div>
+
     <div class="field" style="margin-bottom:14px">
-      <label>Pilih Akun Terdaftar (Cepat)</label>
+      <label>Pilih Akun Terdaftar</label>
       <select id="quickAccount" onchange="if(this.value) $('loginEmail').value = this.value">
-        <option value="">-- Pilih Nama Guru / Admin --</option>
+        <option value="">-- Pilih Nama Guru / Kepala Sekolah --</option>
+        <option value="kusworo.132@admin.smp.belajar.id">Kepala Sekolah (Admin) - Kusworo, S.Pd., M.Pd.</option>
+        <option value="yuliharyanta37@guru.smp.belajar.id">Yuli Haryanto, S.Pd. (Bahasa Indonesia)</option>
+        <option value="hariyanto79@guru.smp.belajar.id">Hariyanto, S.Pd., M.M (Matematika)</option>
+        <option value="liliknurkholidah10@guru.smp.belajar.id">Lilik Nurkholidah, M.Pd. (IPA)</option>
+        <option value="maryani53@guru.smp.belajar.id">Maryani, S.Pd (Bahasa Inggris)</option>
+        <option value="jumarna07@guru.smp.belajar.id">Gustina Reni Pratiwi, S.Pd. (Pendidikan Pancasila)</option>
+        <option value="imamnahjuddin91@guru.smp.belajar.id">Imam Nahjuddin, M.Pd.I (PABP)</option>
+        <option value="elizabethsetiarini46@guru.smp.belajar.id">Elizabeth Susi Setiarini, S.E., S.Pd.Ing., M.Pd. (IPS)</option>
+        <option value="nurraharjo17@guru.smp.belajar.id">Wulan Ayuni Pratiwi, S.Pd. (Penjasorkes)</option>
+        <option value="riniwidiyastuti18@guru.smp.belajar.id">Rini Widyastuti, S.Pd. (Prakarya)</option>
+        <option value="silihpramugaryanti32@guru.smp.belajar.id">Vistaria Kusuma Wardani, S.Pd., M.Pd. (Informatika & B. Jawa)</option>
       </select>
     </div>
     <div class="field" style="margin-bottom:16px">
       <label>Email Akun Sekolah</label>
       <input type="email" id="loginEmail" placeholder="contoh: yuliharyanta37@guru.smp.belajar.id">
     </div>
-    <button class="btn" style="width:100%;padding:12px" onclick="handleLogin()">Masuk ke Aplikasi</button>
+    <button class="btn" id="loginBtn" style="width:100%;padding:12px" onclick="handleLogin()">Masuk & Hubungkan ke Database</button>
     <div id="loginErr" class="message err" style="margin-top:12px"></div>
     <div class="notice">
-      <b>Info Penyimpanan (Versi Web Mandiri / GitHub Pages):</b><br>
-      Aplikasi ini berjalan mandiri tanpa backend server. Semua data nilai tersimpan otomatis di memori peramban (<i>LocalStorage</i>) perangkat ini. Gunakan fitur <b>Unduh Rekap Excel</b> atau <b>Cadangkan JSON</b> secara berkala untuk menyimpan arsip nilai Anda.
+      <b>Database Terpusat:</b> Semua nilai yang disimpan oleh Bapak/Ibu Guru akan langsung masuk ke Google Spreadsheet sekolah dan dapat dipantau secara langsung oleh Kepala Sekolah (Admin).
     </div>
   </div>
 </div>
@@ -114,12 +130,7 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
       <h2 id="greeting">Selamat datang</h2>
       <div class="muted" id="profileInfo"></div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="exportBackupJSON()" title="Simpan cadangan seluruh data nilai ke file JSON">💾 Cadangkan Data</button>
-      <button class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="$('restoreFile').click()" title="Pulihkan data nilai dari file cadangan JSON">📂 Pulihkan Data</button>
-      <input type="file" id="restoreFile" accept=".json" class="hidden" onchange="importBackupJSON(event)">
-      <div class="pill" id="rolePill">GURU</div>
-    </div>
+    <div class="pill" id="rolePill">GURU</div>
   </section>
 
   <section class="panel">
@@ -175,7 +186,7 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
       <div class="muted" id="selectionInfo"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn secondary" onclick="openImport()">📥 Import Nilai</button>
-        <button class="btn secondary" onclick="exportExcel()">⬇ Unduh Rekap Excel</button>
+        <button class="btn secondary" id="exportBtn" onclick="exportExcel()">⬇ Unduh Rekap Excel</button>
         <button class="btn secondary" onclick="printFinalGrades()">🖨 Cetak Daftar Nilai Akhir</button>
         <button class="btn" id="saveBtn" onclick="saveGrades()">Simpan Nilai</button>
       </div>
@@ -201,7 +212,6 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
     <div id="message" class="message"></div>
   </section>
 
-  <!-- MODAL IMPORT -->
   <div id="importModal" class="importbox hidden" onclick="if(event.target===this)closeImport()">
     <div class="importpanel">
       <h2 style="margin-top:0">📥 Import Nilai</h2>
@@ -216,286 +226,96 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
     </div>
   </div>
 
-  <footer>Daftar Nilai SMP Negeri 2 Purwosari · Versi Web Mandiri (LocalStorage)</footer>
+  <footer>Daftar Nilai SMP Negeri 2 Purwosari · Terhubung ke Google Spreadsheet Sekolah</footer>
 </main>
 
 <script>
-// ================= DATA MASTER (DARI APPS SCRIPT) =================
-const CFG = {
-  ADMIN_EMAIL: 'kusworo.132@admin.smp.belajar.id',
-  TEACHER_DOMAIN: '@guru.smp.belajar.id',
-  CLASSES: ['7A','7B','8A','8B','9A','9B'],
-  STORAGE_KEY: 'smpn2purwosari_daftar_nilai_v2',
-  USER_KEY: 'smpn2purwosari_active_user_v2',
-  VERSION: '2.0.0-static'
-};
+// =========================================================================
+// TEMPELKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI BAWAH INI:
+const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/admin.smp.belajar.id/s/AKfycbzXOqN7R4kxlMkTmZtLjkkzK8SeXAC1CpARJHbfoH1sow-O7y-eO9dOs0wF701Tk7f_8w/exec';
+// =========================================================================
 
-const STUDENT_SEED = [["1", "1138", "Affan Syafi'I Putra", "7A", "Ya"], ["2", "1139", "Aqila Defanastasya", "7A", "Ya"], ["3", "1140", "Arum Sekar Kinasih", "7A", "Ya"], ["4", "1141", "Aulia Nur Inshani", "7A", "Ya"], ["5", "1142", "Ayra Aninda Subagya", "7A", "Ya"], ["6", "1143", "Azahwa Shabiyyah Hayu", "7A", "Ya"], ["7", "1144", "Bela Uswatun Hasanah", "7A", "Ya"], ["8", "1145", "Danendra Darmawan Susanto", "7A", "Ya"], ["9", "1146", "Ega Adi Tama", "7A", "Ya"], ["10", "1147", "Frendi Gavriel Syahputra", "7A", "Ya"], ["11", "1148", "Gavin Ivander Kayana", "7A", "Ya"], ["12", "1149", "Ika Dewi Setiyani", "7A", "Ya"], ["13", "1150", "Ilham Salam Sulistianto", "7A", "Ya"], ["14", "1151", "Marselina Ristiani", "7A", "Ya"], ["15", "1152", "Maulana Zaki Pratama", "7A", "Ya"], ["16", "1153", "Nafisyah Oktaviani", "7A", "Ya"], ["17", "1154", "Novi Sri Cahyanti", "7A", "Ya"], ["18", "1155", "Rahma Ariyani Nur Hidayah", "7A", "Ya"], ["19", "1156", "Ririn Febriyanti", "7A", "Ya"], ["20", "1157", "Tri Agustina", "7A", "Ya"], ["21", "1158", "Airin Isnaini Azzira", "7B", "Ya"], ["22", "1159", "Alfian Nur Ikhsan", "7B", "Ya"], ["23", "1160", "Alvira Indriyani", "7B", "Ya"], ["24", "1161", "Andika Nur Wijaya", "7B", "Ya"], ["25", "1162", "Angelina Khoirun Sifa", "7B", "Ya"], ["26", "1163", "Anggun Kumairoh", "7B", "Ya"], ["27", "1164", "Azkia Alfatunnisa", "7B", "Ya"], ["28", "1165", "Denta Adynata", "7B", "Ya"], ["29", "1166", "Dhea Azzarint Kusuma Putri", "7B", "Ya"], ["30", "1167", "Fatimah Adelia Lailli", "7B", "Ya"], ["31", "1168", "Iman Nurferyansah", "7B", "Ya"], ["32", "1169", "Lutviana Dwi Ramadhani", "7B", "Ya"], ["33", "1170", "Muhammad Ariel Al Huda", "7B", "Ya"], ["34", "1171", "Nisrina Husna Qoirunada", "7B", "Ya"], ["35", "1172", "Oka Dwi Saputra", "7B", "Ya"], ["36", "1173", "Ovvi Muhammad Adisty", "7B", "Ya"], ["37", "1174", "Raditya Bagas Prabowo", "7B", "Ya"], ["38", "1175", "Raisha Aqila Adwa", "7B", "Ya"], ["39", "1176", "Raysa Febryani", "7B", "Ya"], ["40", "1177", "Vivi Kinanti Asmara", "7B", "Ya"], ["41", "1087", "Adsel Yodha Pudhiastowo", "8A", "Ya"], ["42", "1088", "Afnan Taufikurohman", "8A", "Ya"], ["43", "1089", "Alicha Anggit Dyah Rengganis", "8A", "Ya"], ["44", "1090", "Andhika Ferdy Saputra", "8A", "Ya"], ["45", "1091", "Ari Aji Putra Purnama", "8A", "Ya"], ["46", "1092", "Cahaya Dwika Damayanti", "8A", "Ya"], ["47", "1093", "Dwi Ratna", "8A", "Ya"], ["48", "1094", "Fajar Dwi Pangestu", "8A", "Ya"], ["49", "1095", "Fathiya Aulia", "8A", "Ya"], ["50", "1096", "Galang Okky Saputra", "8A", "Ya"], ["51", "1097", "Maikarani Sifia", "8A", "Ya"], ["52", "1098", "Meisya Nirmala Sari", "8A", "Ya"], ["53", "1099", "Mohammad Nova Febriansyah", "8A", "Ya"], ["54", "1100", "Muhammad Dzacky El Harasy", "8A", "Ya"], ["55", "1101", "Muhammad Fakhri Allam", "8A", "Ya"], ["56", "1102", "Nanda Dwi Prasetyo", "8A", "Ya"], ["57", "1103", "Nayla Fauziah Haryadi", "8A", "Ya"], ["58", "1104", "Nino Florentino", "8A", "Ya"], ["59", "1105", "Raffi Nur Al Rasyid", "8A", "Ya"], ["60", "1106", "Ramadhan Hendru Arka Septano", "8A", "Ya"], ["61", "1107", "Sesa Dwi Ristiana", "8A", "Ya"], ["62", "1108", "Silvi Anindya Putri", "8A", "Ya"], ["63", "1109", "Vita Qusnul Fatimah", "8A", "Ya"], ["64", "1110", "Wahyu Yoga Pangayun", "8A", "Ya"], ["65", "1111", "Wisnu Pamungkas", "8A", "Ya"], ["66", "1112", "Zuan Iman Nuriel", "8A", "Ya"], ["67", "1113", "Afif Khalaf Faith", "8B", "Ya"], ["68", "1114", "Alvita Gita Resti", "8B", "Ya"], ["69", "1115", "Amanda Azzahidin Fadli", "8B", "Ya"], ["70", "1116", "Amellya Fitri Wahyuni", "8B", "Ya"], ["71", "1117", "Armeta Dwi Mayasari", "8B", "Ya"], ["72", "1118", "Azzalifa Diandra Putry", "8B", "Ya"], ["73", "1119", "Daffa Akbar Firmansyah", "8B", "Ya"], ["74", "1120", "Dicky Saputra", "8B", "Ya"], ["75", "1121", "Dino Bagas Saputra", "8B", "Ya"], ["76", "1122", "Gheisha Nova Azzahra", "8B", "Ya"], ["77", "1123", "Husnah Nurin Irdina", "8B", "Ya"], ["78", "1124", "Ibnu Al Jauzi", "8B", "Ya"], ["79", "1125", "Janitra Febryana", "8B", "Ya"], ["80", "1126", "Kelfin", "8B", "Ya"], ["81", "1127", "Labib Apriyanto Nugroho", "8B", "Ya"], ["82", "1128", "Marsha Aulya", "8B", "Ya"], ["83", "1129", "Muhamad Dewanda Aditya Tama", "8B", "Ya"], ["84", "1130", "Muhammad Rafka", "8B", "Ya"], ["85", "1131", "Muhammad Teguh Pratama", "8B", "Ya"], ["86", "1132", "Rendi Setiawan", "8B", "Ya"], ["87", "1133", "Selvilia Nur Alifah", "8B", "Ya"], ["88", "1134", "Siti Hardiyanti", "8B", "Ya"], ["89", "1135", "Supratman", "8B", "Ya"], ["90", "1136", "Yanuar Nizam Harmita", "8B", "Ya"], ["91", "1137", "Yusdhajati Yudistira", "8B", "Ya"], ["92", "1178", "Aulia Septiana", "8B", "Ya"], ["93", "1037", "Adinda Sona Ayuningtyas", "9A", "Ya"], ["94", "1038", "Aisyah Apriyani", "9A", "Ya"], ["95", "1039", "Andhika Putra Riyatno", "9A", "Ya"], ["96", "1040", "Andri Dwi Setiawan", "9A", "Ya"], ["97", "1041", "Arkaan Nur Arifin", "9A", "Ya"], ["98", "1042", "Aseptyan Dwi Utama", "9A", "Ya"], ["99", "1044", "Azis Hanafi Putra", "9A", "Ya"], ["100", "1045", "Elvan Rizki Antoni", "9A", "Ya"], ["101", "1046", "Faiz Nur Hidayah", "9A", "Ya"], ["102", "1047", "Ilham Enda Pratama", "9A", "Ya"], ["103", "1048", "Kheisa Firyal Devata", "9A", "Ya"], ["104", "1049", "Maya Puspita Sari", "9A", "Ya"], ["105", "1050", "Muhammad Afif Abidin", "9A", "Ya"], ["106", "1051", "Muhammad Dawai Alfa'Al", "9A", "Ya"], ["107", "1052", "Pudhiastiwi", "9A", "Ya"], ["108", "1053", "Raehan Septiansyah Saputra", "9A", "Ya"], ["109", "1054", "Rafa Surya Firmansyah", "9A", "Ya"], ["110", "1055", "Safarudin Hamid", "9A", "Ya"], ["111", "1056", "Salman Ibnu Febriyanto", "9A", "Ya"], ["112", "1057", "Tiara Qoirunnisa", "9A", "Ya"], ["113", "1058", "Tito Dwi Febriansyah Putra", "9A", "Ya"], ["114", "1059", "Tyas Hendriansah", "9A", "Ya"], ["115", "1060", "Vitri Nuraisya", "9A", "Ya"], ["116", "1061", "Yanuar Ibam Abyansyah", "9A", "Ya"], ["117", "1062", "Zekha Annastasya Anesta", "9A", "Ya"], ["118", "1028", "Nova Saputra", "9B", "Ya"], ["119", "1034", "Tores Muhammad Saputra", "9B", "Ya"], ["120", "1063", "Adam Hudayfa Sakia", "9B", "Ya"], ["121", "1064", "Aisyah Fitria Ramadhani", "9B", "Ya"], ["122", "1065", "Alfarisi Dersa Ardinata", "9B", "Ya"], ["123", "1066", "Ardana Dwi Ramadani", "9B", "Ya"], ["124", "1067", "Aziza Husna Lutfiana", "9B", "Ya"], ["125", "1068", "Danang Suryono", "9B", "Ya"], ["126", "1069", "Denny Ragil Saputro", "9B", "Ya"], ["127", "1070", "Devan Meilanno Catur Saputra", "9B", "Ya"], ["128", "1071", "Dewi Anggraeeni", "9B", "Ya"], ["129", "1072", "Dzaky Abrisam Kurniawan", "9B", "Ya"], ["130", "1073", "Edho Apriyanto", "9B", "Ya"], ["131", "1074", "Fathan Jaian Mahesa", "9B", "Ya"], ["132", "1075", "Hady Nur Septyan", "9B", "Ya"], ["133", "1076", "Ibnu Fauzan", "9B", "Ya"], ["134", "1077", "Isnain Salfa Mareta", "9B", "Ya"], ["135", "1078", "Keinzo Agung Priya Atmadja", "9B", "Ya"], ["136", "1079", "Laila Nur Inda Larasati", "9B", "Ya"], ["137", "1080", "Nada Khaira Septiani", "9B", "Ya"], ["138", "1081", "Naufal Khalil Prasetia", "9B", "Ya"], ["139", "1082", "Putro Baskoro", "9B", "Ya"], ["140", "1083", "Qhiera Dwi Ardiyanti", "9B", "Ya"], ["141", "1084", "Qhoiril Nino Surya Pradipta", "9B", "Ya"], ["142", "1085", "Rizky Maulana Putra", "9B", "Ya"], ["143", "1086", "Shintara Dwi Nur Rahmawati", "9B", "Ya"]];
-
-const TEACHER_SEED = [
-  ["yuliharyanta37@guru.smp.belajar.id", "Yuli Haryanto, S.Pd.", "Bahasa Indonesia", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["hariyanto79@guru.smp.belajar.id", "Hariyanto, S.Pd., M.M", "Matematika", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["liliknurkholidah10@guru.smp.belajar.id", "Lilik Nurkholidah, M.Pd.", "IPA", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["maryani53@guru.smp.belajar.id", "Maryani, S.Pd", "Bahasa Inggris", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["jumarna07@guru.smp.belajar.id", "Gustina Reni Pratiwi, S.Pd.", "Pendidikan Pancasila", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["imamnahjuddin91@guru.smp.belajar.id", "Imam Nahjuddin, M.Pd.I", "Pendidikan Agama dan Budi Pekerti", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["elizabethsetiarini46@guru.smp.belajar.id", "Elizabeth Susi Setiarini, S.E., S.Pd.Ing., M.Pd.", "IPS", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["nurraharjo17@guru.smp.belajar.id", "Wulan Ayuni Pratiwi, S.Pd.", "Penjasorkes", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["riniwidiyastuti18@guru.smp.belajar.id", "Rini Widyastuti, S.Pd.", "Prakarya", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["silihpramugaryanti32@guru.smp.belajar.id", "Vistaria Kusuma Wardani, S.Pd., M.Pd.", "Informatika", "7A,7B,8A,8B,9A,9B", "GURU", "YA"],
-  ["silihpramugaryanti32@guru.smp.belajar.id", "Vistaria Kusuma Wardani, S.Pd., M.Pd.", "Bahasa Jawa", "7A,7B,8A,8B,9A,9B", "GURU", "YA"]
-];
-
-// ================= CLIENT-SIDE STORAGE & ENGINE =================
+const USER_KEY = 'smpn2purwosari_user_email_v2';
+const API_KEY = 'smpn2purwosari_api_url_v2';
 let profile = null, students = [], grades = {}, activeType = 'UH', appData = null;
 const $ = id => document.getElementById(id);
 
-function isActive(v) {
-  return ['YA','Y','TRUE','1','AKTIF'].includes(String(v).trim().toUpperCase());
+function getApiUrl() {
+  if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    return APPS_SCRIPT_URL.trim();
+  }
+  const manual = $('manualApiUrl')?.value.trim() || localStorage.getItem(API_KEY) || '';
+  if (manual && manual.startsWith('https://script.google.com/')) {
+    localStorage.setItem(API_KEY, manual);
+    return manual;
+  }
+  throw new Error('URL Web App Google Apps Script belum diisi dengan benar.');
 }
 
-function safeName(s) {
-  return String(s).replace(/[^a-z0-9_-]+/gi,'_').replace(/^_+|_+$/g,'');
+function checkApiConfig() {
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+    $('apiWarning').classList.remove('hidden');
+    const savedUrl = localStorage.getItem(API_KEY);
+    if (savedUrl) $('manualApiUrl').value = savedUrl;
+  }
+}
+
+// Komunikasi JSONP untuk membaca dan menyimpan data langsung ke Apps Script
+function callJsonp(action, params = {}) {
+  return new Promise((resolve, reject) => {
+    let url;
+    try {
+      url = getApiUrl();
+    } catch (e) {
+      return reject(e);
+    }
+
+    const cbName = 'gas_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const flatParams = {
+      action,
+      email: profile ? profile.email : (params.email || ''),
+      callback: cbName
+    };
+
+    Object.keys(params).forEach(k => {
+      if (k === 'email') return;
+      flatParams[k] = typeof params[k] === 'object' ? JSON.stringify(params[k]) : params[k];
+    });
+
+    const qs = new URLSearchParams(flatParams);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Koneksi ke server habis waktu (timeout). Pastikan Web App di-deploy dengan akses "Anyone" (Siapa saja).'));
+    }, 30000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(data) {
+      cleanup();
+      if (!data || !data.ok) {
+        reject(new Error((data && data.error) || 'Terjadi kesalahan pada server.'));
+      } else {
+        resolve(data);
+      }
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error('Gagal terhubung ke Apps Script. Pastikan kode Apps Script terbaru sudah di-Deploy ulang sebagai "New version".'));
+    };
+
+    script.src = url + (url.includes('?') ? '&' : '?') + qs.toString();
+    document.body.appendChild(script);
+  });
 }
 
 function escapeHtml(v) {
   return String(v??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function getStore() {
-  try {
-    return JSON.parse(localStorage.getItem(CFG.STORAGE_KEY)) || {};
-  } catch (e) {
-    return {};
-  }
-}
-
-function setStore(data) {
-  localStorage.setItem(CFG.STORAGE_KEY, JSON.stringify(data));
-}
-
-function gradeKey(tahun, semester, kelas, mapel, nis, jenis, ke) {
-  return [tahun, semester, kelas, mapel, nis, jenis, ke].join('|');
-}
-
-function authenticateEmail(emailInput) {
-  const email = String(emailInput || '').trim().toLowerCase();
-  if (!email) throw new Error('Silakan masukkan atau pilih email sekolah Anda.');
-  if (email === CFG.ADMIN_EMAIL.toLowerCase()) {
-    return { email, nama: 'Kusworo, S.Pd., M.Pd. (Admin)', role: 'ADMIN', assignments: [] };
-  }
-  if (!email.endsWith(CFG.TEACHER_DOMAIN)) {
-    throw new Error('Akses ditolak. Gunakan akun sekolah ' + CFG.TEACHER_DOMAIN + ' atau akun Admin.');
-  }
-  const assignments = TEACHER_SEED
-    .filter(r => r[0].trim().toLowerCase() === email && r[4] === 'GURU' && isActive(r[5]))
-    .map(r => ({
-      nama: r[1],
-      mapel: r[2],
-      kelas: r[3].split(',').map(x => x.trim()).filter(Boolean)
-    }));
-  if (!assignments.length) {
-    throw new Error('Akun ' + email + ' belum terdaftar pada data guru SMPN 2 Purwosari.');
-  }
-  return { email, nama: assignments[0].nama, role: 'GURU', assignments };
-}
-
-function getAllSubjects() {
-  return [...new Set(
-    TEACHER_SEED.filter(r => r[4] === 'GURU' && isActive(r[5])).map(r => r[2])
-  )].sort((a, b) => a.localeCompare(b, 'id'));
-}
-
-function assertAccess(user, mapel, kelas) {
-  if (!CFG.CLASSES.includes(kelas)) throw new Error('Kelas tidak dikenal.');
-  if (user.role === 'ADMIN') return;
-  if (!user.assignments.some(a => a.mapel === mapel && a.kelas.includes(kelas))) {
-    throw new Error('Anda tidak memiliki hak akses untuk ' + mapel + ' kelas ' + kelas + '.');
-  }
-}
-
-// ================= MOCK SERVER API (BERJALAN DI BROWSER) =================
-const LocalAPI = {
-  getInitialData(user) {
-    const allSubjects = getAllSubjects();
-    const subjects = user.role === 'ADMIN'
-      ? allSubjects
-      : user.assignments.map(a => a.mapel).filter((v, i, a) => a.indexOf(v) === i);
-    const classes = user.role === 'ADMIN'
-      ? CFG.CLASSES
-      : user.assignments.flatMap(a => a.kelas).filter((v, i, a) => a.indexOf(v) === i).sort();
-    const studentCount = STUDENT_SEED.filter(r => isActive(r[4])).length;
-    return {
-      ok: true,
-      version: CFG.VERSION,
-      profile: { email: user.email, nama: user.nama, role: user.role },
-      subjects,
-      classes,
-      settings: { TahunAjaran: '2026/2027', SemesterDefault: 'Gasal' },
-      studentCount
-    };
-  },
-
-  getStudentsAndGrades(p) {
-    assertAccess(profile, p.mapel, p.kelas);
-    const classStudents = STUDENT_SEED
-      .filter(r => r[3] === p.kelas && isActive(r[4]))
-      .map(r => ({ no: r[0], nis: r[1], nama: r[2], kelas: r[3] }))
-      .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
-
-    const store = getStore();
-    const gradeMap = {};
-    Object.values(store).forEach(rec => {
-      if (rec.tahun === p.tahun && rec.semester === p.semester && rec.kelas === p.kelas && rec.mapel === p.mapel) {
-        if (!gradeMap[rec.nis]) gradeMap[rec.nis] = {};
-        gradeMap[rec.nis][rec.jenis + '_' + rec.ke] = {
-          jenis: rec.jenis,
-          ke: Number(rec.ke),
-          nilai: rec.nilai
-        };
-      }
-    });
-    return { ok: true, students: classStudents, grades: gradeMap };
-  },
-
-  saveGrades(params) {
-    assertAccess(profile, params.mapel, params.kelas);
-    const jenis = String(params.jenis || '').toUpperCase();
-    const ke = Number(params.ke || 1);
-    const store = getStore();
-    const now = new Date().toISOString();
-    let saved = 0, skipped = 0;
-
-    params.rows.forEach(item => {
-      const nis = String(item.nis || '').trim();
-      if (!nis || item.nilai === '' || item.nilai === null || typeof item.nilai === 'undefined') {
-        skipped++;
-        return;
-      }
-      const nilai = Number(item.nilai);
-      const key = gradeKey(params.tahun, params.semester, params.kelas, params.mapel, nis, jenis, ke);
-      store[key] = {
-        timestamp: now,
-        tahun: params.tahun,
-        semester: params.semester,
-        kelas: params.kelas,
-        mapel: params.mapel,
-        nis: nis,
-        jenis: jenis,
-        ke: ke,
-        nilai: nilai,
-        diubahOleh: profile.email
-      };
-      saved++;
-    });
-
-    setStore(store);
-    return { ok: true, saved, skipped, message: saved + ' nilai berhasil disimpan ke memori perangkat.' };
-  },
-
-  getFinalGrades(p) {
-    const data = this.getStudentsAndGrades(p);
-    const gMap = data.grades || {}, sList = data.students || [];
-    const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
-    const avg = arr => arr.length ? round2(arr.reduce((a, b) => a + b, 0) / arr.length) : '';
-
-    const rows = sList.map((s, i) => {
-      const g = gMap[s.nis] || {};
-      const uh = [], tugas = [];
-      Object.keys(g).forEach(k => {
-        const item = g[k], v = Number(item.nilai);
-        if (item.nilai !== '' && item.nilai !== null && Number.isFinite(v)) {
-          if (item.jenis === 'UH') uh.push(v);
-          if (item.jenis === 'TUGAS') tugas.push(v);
-        }
-      });
-      const astsObj = g['ASTS_1'], asasObj = g['ASAS_1'];
-      const asts = (astsObj && astsObj.nilai !== '' && Number.isFinite(Number(astsObj.nilai))) ? Number(astsObj.nilai) : '';
-      const asas = (asasObj && asasObj.nilai !== '' && Number.isFinite(Number(asasObj.nilai))) ? Number(asasObj.nilai) : '';
-      const all = uh.concat(tugas), meanAll = avg(all);
-      const final = (meanAll !== '' && asts !== '' && asas !== '') ? round2((meanAll * 2 + asts + asas) / 4) : '';
-      return {
-        no: i + 1,
-        nis: s.nis,
-        nama: s.nama,
-        kelas: s.kelas,
-        uh: avg(uh),
-        tugas: avg(tugas),
-        asts,
-        asas,
-        nilaiAkhir: final
-      };
-    });
-
-    return { ok: true, profile: { nama: profile.nama, role: profile.role }, params: p, rows };
-  }
-};
-
-// ================= UI CONTROLLER =================
-function populateQuickAccounts() {
-  const sel = $('quickAccount');
-  const optAdmin = document.createElement('option');
-  optAdmin.value = CFG.ADMIN_EMAIL;
-  optAdmin.textContent = 'Administrator - Kusworo, S.Pd., M.Pd.';
-  sel.appendChild(optAdmin);
-
-  const seen = new Set();
-  TEACHER_SEED.forEach(t => {
-    const email = t[0];
-    if (!seen.has(email)) {
-      seen.add(email);
-      const mapels = TEACHER_SEED.filter(x => x[0] === email).map(x => x[2]).join(' & ');
-      const opt = document.createElement('option');
-      opt.value = email;
-      opt.textContent = `${t[1]} (${mapels})`;
-      sel.appendChild(opt);
-    }
-  });
-}
-
-function handleLogin() {
-  const email = $('loginEmail').value;
-  $('loginErr').style.display = 'none';
-  try {
-    const user = authenticateEmail(email);
-    localStorage.setItem(CFG.USER_KEY, user.email);
-    startApp(user);
-  } catch (e) {
-    $('loginErr').textContent = e.message;
-    $('loginErr').style.display = 'block';
-  }
-}
-
-function logout() {
-  localStorage.removeItem(CFG.USER_KEY);
-  profile = null;
-  $('app').classList.add('hidden');
-  $('topUserBox').classList.add('hidden');
-  $('loginView').classList.remove('hidden');
-  $('loginEmail').value = '';
-  $('quickAccount').value = '';
-}
-
-function startApp(user) {
-  profile = user;
-  appData = LocalAPI.getInitialData(user);
-
-  $('loginView').classList.add('hidden');
-  $('app').classList.remove('hidden');
-  $('topUserBox').classList.remove('hidden');
-
-  $('greeting').textContent = 'Selamat datang, ' + profile.nama;
-  $('profileInfo').textContent = profile.email;
-  $('topUser').textContent = profile.email;
-  $('rolePill').textContent = profile.role === 'ADMIN' ? 'ADMINISTRATOR' : 'GURU';
-  $('studentCount').textContent = appData.studentCount;
-
-  fillSelect('mapel', appData.subjects);
-  fillSelect('kelas', appData.classes);
-  if (appData.settings.TahunAjaran) $('tahun').value = appData.settings.TahunAjaran;
-  if (appData.settings.SemesterDefault) $('semester').value = appData.settings.SemesterDefault;
-
-  loadStudents();
 }
 
 function showMessage(t, ok = false) {
@@ -506,7 +326,7 @@ function showMessage(t, ok = false) {
 
 function setBusy(v) {
   $('saveBtn').disabled = !!v;
-  $('saveBtn').textContent = v ? 'Menyimpan…' : 'Simpan Nilai';
+  $('saveBtn').textContent = v ? 'Menyimpan ke Spreadsheet…' : 'Simpan Nilai';
 }
 
 function fillSelect(id, items) {
@@ -520,6 +340,64 @@ function fillSelect(id, items) {
   });
 }
 
+async function handleLogin() {
+  const email = $('loginEmail').value.trim().toLowerCase();
+  const errEl = $('loginErr');
+  errEl.style.display = 'none';
+
+  if (!email) {
+    errEl.textContent = 'Silakan pilih atau ketik email akun sekolah Anda.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = $('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Memeriksa akun ke server…';
+
+  try {
+    const data = await callJsonp('getInitialData', { email });
+    localStorage.setItem(USER_KEY, data.profile.email);
+    startApp(data);
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Masuk & Hubungkan ke Database';
+  }
+}
+
+function logout() {
+  localStorage.removeItem(USER_KEY);
+  profile = null;
+  $('app').classList.add('hidden');
+  $('topUserBox').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+}
+
+async function startApp(data) {
+  appData = data;
+  profile = data.profile;
+
+  $('loginView').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  $('topUserBox').classList.remove('hidden');
+
+  $('greeting').textContent = 'Selamat datang, ' + profile.nama;
+  $('profileInfo').textContent = profile.email;
+  $('topUser').textContent = profile.email;
+  $('rolePill').textContent = profile.role === 'ADMIN' ? 'ADMINISTRATOR (KEPALA SEKOLAH)' : 'GURU';
+  $('studentCount').textContent = appData.studentCount;
+
+  fillSelect('mapel', appData.subjects);
+  fillSelect('kelas', appData.classes);
+  if (appData.settings?.TahunAjaran) $('tahun').value = appData.settings.TahunAjaran;
+  if (appData.settings?.SemesterDefault) $('semester').value = appData.settings.SemesterDefault;
+
+  await loadStudents();
+}
+
 function params() {
   return {
     tahun: $('tahun').value,
@@ -529,10 +407,11 @@ function params() {
   };
 }
 
-function loadStudents() {
+async function loadStudents() {
   if (!profile) return;
+  $('studentRows').innerHTML = '<tr><td colspan="6" class="empty">Mengambil data dari Google Spreadsheet…</td></tr>';
   try {
-    const r = LocalAPI.getStudentsAndGrades(params());
+    const r = await callJsonp('getStudentsAndGrades', params());
     students = r.students || [];
     grades = r.grades || {};
     $('studentCount').textContent = students.length;
@@ -541,6 +420,7 @@ function loadStudents() {
     renderRows();
     $('message').className = 'message';
   } catch (e) {
+    $('studentRows').innerHTML = '<tr><td colspan="6" class="empty" style="color:#b42318">' + escapeHtml(e.message) + '</td></tr>';
     showMessage(e.message);
   }
 }
@@ -584,23 +464,26 @@ function renderRows() {
   }).join('');
 }
 
-function saveGrades() {
+async function saveGrades() {
   if (!students.length) return;
   const ke = ['ASTS', 'ASAS'].includes(activeType) ? 1 : Math.max(1, Number($('assessmentNo').value) || 1);
-  const rows = [...document.querySelectorAll('.score')].map(el => ({ nis: el.dataset.nis, nilai: el.value }));
-  const filled = rows.filter(x => x.nilai !== '');
-  if (!filled.length) {
+  const rows = [...document.querySelectorAll('.score')]
+    .map(el => ({ nis: el.dataset.nis, nilai: el.value }))
+    .filter(x => x.nilai !== '');
+
+  if (!rows.length) {
     showMessage('Isi minimal satu nilai sebelum menyimpan.');
     return;
   }
-  if (filled.some(x => !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0 || Number(x.nilai) > 100)) {
+  if (rows.some(x => !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0 || Number(x.nilai) > 100)) {
     showMessage('Nilai harus berupa angka 0 sampai 100.');
     return;
   }
+
   setBusy(true);
   try {
-    const r = LocalAPI.saveGrades({ ...params(), jenis: activeType, ke, rows });
-    loadStudents();
+    const r = await callJsonp('saveGrades', { ...params(), jenis: activeType, ke, rows });
+    await loadStudents();
     showMessage(r.message, true);
   } catch (e) {
     showMessage(e.message);
@@ -609,7 +492,6 @@ function saveGrades() {
   }
 }
 
-// ================= IMPORT NILAI =================
 function openImport() {
   $('importText').value = '';
   $('importPreview').textContent = 'Belum ada data untuk diperiksa.';
@@ -684,93 +566,33 @@ function applyImport() {
   showMessage(`${r.items.length} nilai berhasil dimasukkan ke tabel. Periksa lalu klik Simpan Nilai.`, true);
 }
 
-// ================= EXPORT EXCEL (SHEETJS CLIENT-SIDE) =================
-function exportExcel() {
+async function exportExcel() {
+  const btn = $('exportBtn');
+  btn.disabled = true;
+  btn.textContent = 'Menyiapkan Excel…';
   try {
-    if (typeof XLSX === 'undefined') {
-      throw new Error('Library Excel sedang dimuat atau koneksi internet terputus. Coba beberapa saat lagi.');
-    }
-    const p = params();
-    const data = LocalAPI.getStudentsAndGrades(p);
-    const gMap = data.grades, sList = data.students;
-    let maxUH = 0, maxTugas = 0;
-
-    Object.keys(gMap).forEach(nis => Object.keys(gMap[nis]).forEach(k => {
-      const g = gMap[nis][k];
-      if (g.jenis === 'UH') maxUH = Math.max(maxUH, g.ke);
-      if (g.jenis === 'TUGAS') maxTugas = Math.max(maxTugas, g.ke);
-    }));
-
-    const headers = ['No', 'NIS', 'Nama Siswa', 'Kelas'];
-    for (let i = 1; i <= maxUH; i++) headers.push('UH ' + i);
-    for (let i = 1; i <= maxTugas; i++) headers.push('Tugas ' + i);
-    headers.push('ASTS', 'ASAS');
-
-    const getVal = (nis, jenis, ke) => {
-      const x = gMap[nis] && gMap[nis][jenis + '_' + ke];
-      return x ? x.nilai : '';
-    };
-
-    const rows = [headers];
-    sList.forEach((s, i) => {
-      const r = [i + 1, s.nis, s.nama, s.kelas];
-      for (let n = 1; n <= maxUH; n++) r.push(getVal(s.nis, 'UH', n));
-      for (let n = 1; n <= maxTugas; n++) r.push(getVal(s.nis, 'TUGAS', n));
-      r.push(getVal(s.nis, 'ASTS', 1), getVal(s.nis, 'ASAS', 1));
-      rows.push(r);
-    });
-
-    const wb = XLSX.utils.book_new();
-    const ws = XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols'] = [{ wch: 5 }, { wch: 10 }, { wch: 32 }, { wch: 8 }];
-    XLSX.utils.book_append_sheet(wb, ws, 'Rekap Nilai');
-
-    const fileName = 'Rekap_' + safeName(p.mapel) + '_' + p.kelas + '_' + p.tahun.replace('/', '-') + '_' + p.semester + '.xlsx';
-    XLSX.writeFile(wb, fileName);
+    const r = await callJsonp('exportExcel', params());
+    const bin = atob(r.base64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: r.mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = r.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
     showMessage('Rekap Excel berhasil diunduh.', true);
   } catch (e) {
     showMessage(e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '⬇ Unduh Rekap Excel';
   }
 }
 
-// ================= BACKUP & RESTORE JSON =================
-function exportBackupJSON() {
-  const store = getStore();
-  const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Backup_Nilai_SMPN2Purwosari_${new Date().toISOString().slice(0,10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  showMessage('File cadangan JSON berhasil diunduh.', true);
-}
-
-function importBackupJSON(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (typeof parsed !== 'object' || parsed === null) throw new Error('Format file cadangan tidak valid.');
-      const current = getStore();
-      const merged = { ...current, ...parsed };
-      setStore(merged);
-      loadStudents();
-      showMessage('Data nilai dari file cadangan berhasil dipulihkan!', true);
-    } catch (err) {
-      showMessage('Gagal memulihkan data: ' + err.message);
-    }
-    event.target.value = '';
-  };
-  reader.readAsText(file);
-}
-
-// ================= CETAK DAFTAR NILAI AKHIR =================
-function printFinalGrades() {
+async function printFinalGrades() {
   const w = window.open('', '_blank');
   if (!w) {
     showMessage('Pop-up diblokir. Izinkan pop-up untuk mencetak.');
@@ -778,7 +600,7 @@ function printFinalGrades() {
   }
   w.document.write('<p style="font-family:Arial;padding:20px">Menyiapkan daftar nilai untuk dicetak…</p>');
   try {
-    const r = LocalAPI.getFinalGrades(params());
+    const r = await callJsonp('getFinalGrades', params());
     const p = r.params, rows = r.rows || [];
     const fmt = v => v === '' || v === null || typeof v === 'undefined' ? '—' : Number(v).toLocaleString('id-ID', { maximumFractionDigits: 2 });
     const body = rows.map(x => `<tr>
@@ -803,7 +625,6 @@ function printFinalGrades() {
   }
 }
 
-// ================= INIT =================
 ['tahun', 'semester', 'mapel', 'kelas', 'assessmentNo'].forEach(id => {
   $(id).addEventListener('change', () => {
     if (id === 'assessmentNo') renderRows();
@@ -815,14 +636,11 @@ $('loginEmail').addEventListener('keydown', e => {
   if (e.key === 'Enter') handleLogin();
 });
 
-populateQuickAccounts();
-const savedEmail = localStorage.getItem(CFG.USER_KEY);
+checkApiConfig();
+const savedEmail = localStorage.getItem(USER_KEY);
 if (savedEmail) {
-  try {
-    startApp(authenticateEmail(savedEmail));
-  } catch (e) {
-    localStorage.removeItem(CFG.USER_KEY);
-  }
+  $('loginEmail').value = savedEmail;
+  handleLogin();
 }
 </script>
 </body>
