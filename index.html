@@ -467,15 +467,10 @@ function renderRows() {
 async function saveGrades() {
   if (!students.length) return;
   const ke = ['ASTS', 'ASAS'].includes(activeType) ? 1 : Math.max(1, Number($('assessmentNo').value) || 1);
-  const rows = [...document.querySelectorAll('.score')]
-    .map(el => ({ nis: el.dataset.nis, nilai: el.value }))
-    .filter(x => x.nilai !== '');
+  const rows = [...document.querySelectorAll('.score')].map(el => ({ nis: el.dataset.nis, nilai: el.value }));
+  const filled = rows.filter(x => x.nilai !== '');
 
-  if (!rows.length) {
-    showMessage('Isi minimal satu nilai sebelum menyimpan.');
-    return;
-  }
-  if (rows.some(x => !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0 || Number(x.nilai) > 100)) {
+  if (filled.some(x => !Number.isFinite(Number(x.nilai)) || Number(x.nilai) < 0 || Number(x.nilai) > 100)) {
     showMessage('Nilai harus berupa angka 0 sampai 100.');
     return;
   }
