@@ -10,7 +10,8 @@
 body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
 .top{background:linear-gradient(115deg,#0e5795,#2789ca);color:white;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;gap:13px;align-items:center}
-.logo{width:46px;height:46px;border-radius:14px;background:#ffffff25;display:grid;place-items:center;font-size:23px}
+.logo{width:52px;height:52px;border-radius:14px;background:#ffffff25;display:grid;place-items:center;font-size:23px;overflow:hidden;flex-shrink:0;padding:3px}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 .top h1{font-size:19px;margin:0 0 4px}
 .top p{margin:0;font-size:12px;opacity:.86}
 .wrap{max-width:1180px;margin:26px auto;padding:0 18px}
@@ -62,7 +63,8 @@ td.num{text-align:center;color:#8192a0}
 .login{max-width:500px;margin:48px auto;padding:0 16px}
 .login .panel{text-align:left;padding:30px}
 .loginHeader{text-align:center;margin-bottom:20px}
-.loginIcon{width:62px;height:62px;background:var(--blue2);color:#1769aa;border-radius:18px;margin:0 auto 14px;display:grid;place-items:center;font-size:28px}
+.loginIcon{width:76px;height:76px;background:var(--blue2);color:#1769aa;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;font-size:28px;overflow:hidden;padding:5px}
+.loginIcon img{width:100%;height:100%;object-fit:contain;display:block}
 .notice{background:#eaf4ff;border:1px solid #cfe3f5;border-radius:11px;padding:12px;color:#145b96;font-size:12.5px;text-align:left;margin-top:16px;line-height:1.5}
 .notice.warn{background:#fff8e7;border-color:#f4dfa5;color:#765516}
 .hidden{display:none!important}
@@ -79,7 +81,9 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
 
 <header class="top">
   <div class="brand">
-    <div class="logo">📘</div>
+    <div class="logo">
+      <img src="./logo-smpn2purwosari.png.png" alt="Logo SMP Negeri 2 Purwosari" onerror="this.replaceWith('📘')">
+    </div>
     <div>
       <h1>DAFTAR NILAI GURU</h1>
       <p>SMP NEGERI 2 PURWOSARI · Tahun Ajaran 2026/2027</p>
@@ -95,7 +99,9 @@ footer{text-align:center;color:#8b9ba8;font-size:11px;padding:18px}
 <div id="loginView" class="login">
   <div class="panel">
     <div class="loginHeader">
-      <div class="loginIcon">🔐</div>
+      <div class="loginIcon">
+        <img src="./logo-smpn2purwosari.png.png" alt="Logo SMP Negeri 2 Purwosari" onerror="this.replaceWith('🔐')">
+      </div>
       <h2 style="margin:0 0 6px">Masuk Aplikasi Daftar Nilai</h2>
       <p class="muted" style="margin:0">Terhubung langsung ke Google Spreadsheet SMP Negeri 2 Purwosari</p>
     </div>
